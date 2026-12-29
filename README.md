@@ -60,6 +60,19 @@ Using the scaled Damsteeg-Halperin (1950) family `dhFamily d m` (`2m + (d - 1)` 
 
 (Honest scope note: header lines 9-32 list `exists_extremal_weights`, `grinberg_sevastyanov_step`, and `grinberg_sevastyanov` as target context; those full assembly theorems are not yet proved in `GrinbergSevastyanov.lean`. Prior-art context: `openai/math` `OAI.Analysis.Steinitz.Main` (Sep 2026) formalized the asymptotic `Theta(sqrt(d))` Euclidean Steinitz-Bergstrom theorem.)
 
+## Complete Grinberg-Sevast'yanov Upper Bound (`SteinitzGS.lean`)
+
+`SteinitzGS.lean` (`2,552L`, `114,171B`, standalone zero-import Lean `4.37.1`, `0` errors, `0` warnings, `0` `sorry`, `0` `native_decide`, `9/9` headline theorems strictly `[propext, Classical.choice, Quot.sound]`) closes the full end-to-end Grinberg-Sevast'yanov (1980) theorem `S_2(d) <= d` for ALL `d >= 1` over `Rat` with zero Mathlib:
+
+- `gs_drop_one`: full constructive simplex-step drop-one loop (strong induction on `(freeIdxs w).length`) gluing `exists_nonzero_kernel_vec`, `expandFree`, `minStep_spec`, `step_stays_in_unit`, `step_hits_boundary`, and `freeIdxs_length_lt_of_drop`.
+- `gs_upper_aux`: full backward induction from `k = n` down to `k = d + 1` (with `steinitz_small_list_upper` closing `k <= d`).
+- `steinitz_gs_upper`: `IsRatSteinitzSqBound d ((d : Rat) * (d : Rat))` for ALL `d >= 1` (`S_2(d) <= d`).
+- `steinitz_gs_upper_nat`: `IsRatSteinitzSqBound d ((d * d : Nat) : Rat)` for ALL `d >= 1`.
+- `steinitz_two_upper_le_two`: `IsRatSteinitzSqBound 2 ((2 : Nat) * (2 : Nat))` (`S_2(2) <= 2`).
+- `steinitz_three_upper_le_three`: `IsRatSteinitzSqBound 3 ((3 : Nat) * (3 : Nat))` (`S_2(3) <= 3`).
+
+Combined with `SteinitzThree.lean`, this repository proves the complete, self-contained, zero-import Lean `4.37.1` two-sided bracket `sqrt(d + 3) / 2 <= S_2(d) <= d` for ALL `d >= 2` and exact `S_2(1) = 1`.
+
 ## Verification
 
 ```sh
@@ -70,6 +83,7 @@ lean -DautoImplicit=false SteinitzThree.lean
 lean -DautoImplicit=false SteinitzR3Lower.lean
 lean -DautoImplicit=false SteinitzUpper.lean
 lean -DautoImplicit=false GrinbergSevastyanov.lean
+lean -DautoImplicit=false SteinitzGS.lean
 shasum -a 256 -c SHA256SUMS.txt
 ```
 
