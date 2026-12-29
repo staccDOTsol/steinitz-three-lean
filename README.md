@@ -35,6 +35,21 @@ Using the scaled Damsteeg-Halperin (1950) family `dhFamily d m` (`2m + (d - 1)` 
 
 (Minor doc nit: header line 11 writes `odd_pm_sum_abs_ge_one` for `odd_pm_sum_sq_ge_one`.)
 
+## Exact 1D Bound & Grinberg-Sevast'yanov Engine (`SteinitzUpper.lean`)
+
+`SteinitzUpper.lean` (`1,578L`, `67,557B`, standalone zero-import Lean `4.37.1`, `0` errors, `0` warnings, `0` `sorry`, `0` `native_decide`, `11/11` theorems strictly `[propext, Classical.choice, Quot.sound]`) proves the exact 1D Steinitz constant `S_2(1) = 1` over `Int` and every algebraic/LP building block of Grinberg-Sevast'yanov (1980) `S_2(d) <= d` over `Rat`:
+
+- `steinitz_one_upper`, `steinitz_one_sq_upper`: exact 1D upper bound `S_2(1) <= 1` over `Int`.
+- `steinitz_one_lower`: matching 1D lower bound `q <= p` (`[1, -1]` forces `S_2(1) >= 1`).
+- `qDot_sq_le`, `qSumSq_add_le`: exact Euclidean Cauchy-Schwarz (discriminant proof) and squared triangle inequality over `Rat`.
+- `exists_nonzero_kernel_vec`: constructive Gaussian elimination over `Rat` (`m < n` homogeneous equations in `n` variables admit a nonzero solution).
+- `qSumSq_weighted_sum_le`, `qSumSq_vecSum_le_len`: exact weighted and unweighted sum norm bounds over `Rat`.
+- `ratSum_add_freeIdxs_bound`: strict free-variable count lower bound when `0 < w[i] <= 1` and `ratSum w < w.length`.
+- `steinitz_small_list_upper`: any ordering satisfies `sumSq <= d^2 * B^2` for lists of length `<= d`.
+- `gs_subset_sum_bound`: any subset with feasible weights `w <= 1`, `ratSum w = k - d`, `qWeightedSum = 0` satisfies `sumSq (vecSum) <= d^2 * B^2`.
+
+(Honest scope note: `SteinitzUpper.lean` proves exact `S_2(1) = 1` and the building blocks above; the final `gs_drop_one` simplex-step loop assembling `IsRatSteinitzSqBound d (d * d)` is not yet included. Minor docstring nit: header lines 12-24 mention `dot_sq_le`, `sumSq_add_le`, `steinitz_gs_upper`, `steinitz_two_upper_le_two`, and `steinitz_three_upper_le_three`, whereas the file exports `qDot_sq_le`, `qSumSq_add_le`, and stops cleanly at `gs_subset_sum_bound`.)
+
 ## Verification
 
 ```sh
@@ -43,6 +58,7 @@ lean --version
 
 lean -DautoImplicit=false SteinitzThree.lean
 lean -DautoImplicit=false SteinitzR3Lower.lean
+lean -DautoImplicit=false SteinitzUpper.lean
 shasum -a 256 -c SHA256SUMS.txt
 ```
 
