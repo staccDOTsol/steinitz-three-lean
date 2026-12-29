@@ -1,3 +1,5 @@
+> **Support independent research (one-time or monthly):** [Sponsor on GitHub Sponsors](https://github.com/sponsors/staccDOTsol)
+
 # steinitz-three-lean
 
 Standalone, zero-import Lean `4.37.1` formalization of exact Euclidean Steinitz constant lower bounds in every dimension `d >= 2`, with emphasis on `d = 2` (Bergstrom 1931) and `d = 3` (`google-deepmind/formal-conjectures#12837`, `SteinitzThree`).
