@@ -50,6 +50,16 @@ Using the scaled Damsteeg-Halperin (1950) family `dhFamily d m` (`2m + (d - 1)` 
 
 (Honest scope note: `SteinitzUpper.lean` proves exact `S_2(1) = 1` and the building blocks above; the final `gs_drop_one` simplex-step loop assembling `IsRatSteinitzSqBound d (d * d)` is not yet included. Minor docstring nit: header lines 12-24 mention `dot_sq_le`, `sumSq_add_le`, `steinitz_gs_upper`, `steinitz_two_upper_le_two`, and `steinitz_three_upper_le_three`, whereas the file exports `qDot_sq_le`, `qSumSq_add_le`, and stops cleanly at `gs_subset_sum_bound`.)
 
+## Abstract Ordered-Field Building Blocks (`GrinbergSevastyanov.lean`)
+
+`GrinbergSevastyanov.lean` (`491L`, `22,404B`, standalone zero-import Lean `4.37.1`, `0` errors, `0` warnings, `0` `sorry`, `0` `native_decide`, `3/3` headline theorems strictly `[propext, Classical.choice, Quot.sound]`) proves the 3 core abstract `OrdField` lemmas for Grinberg-Sevast'yanov (1980):
+
+- `OrdField.exists_nonzero_hom`: complete from-scratch Gaussian elimination over ANY `OrdField` (`m < k` homogeneous equations in `k` unknowns admit a nonzero solution).
+- `OrdField.exists_zero_weight`: core pigeonhole (`sum (1 - mu_i) = d + 1` with fractional sum `< d + 1` forces some `mu_j = 0`).
+- `OrdField.grinberg_sevastyanov_prefix_bound`: `sum_{i < k} (1 - mu_i) * ||v_i|| <= d`.
+
+(Honest scope note: header lines 9-32 list `exists_extremal_weights`, `grinberg_sevastyanov_step`, and `grinberg_sevastyanov` as target context; those full assembly theorems are not yet proved in `GrinbergSevastyanov.lean`. Prior-art context: `openai/math` `OAI.Analysis.Steinitz.Main` (Sep 2026) formalized the asymptotic `Theta(sqrt(d))` Euclidean Steinitz-Bergstrom theorem.)
+
 ## Verification
 
 ```sh
@@ -59,6 +69,7 @@ lean --version
 lean -DautoImplicit=false SteinitzThree.lean
 lean -DautoImplicit=false SteinitzR3Lower.lean
 lean -DautoImplicit=false SteinitzUpper.lean
+lean -DautoImplicit=false GrinbergSevastyanov.lean
 shasum -a 256 -c SHA256SUMS.txt
 ```
 
